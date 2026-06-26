@@ -5,29 +5,33 @@ function App() {
   return (
     <div className="flex flex-col min-h-screen bg-white text-gray-900 font-sans">
       {/* Top Navbar */}
-      <header className="flex items-center justify-between px-6 py-2 border-b border-gray-100 sticky top-0 bg-white z-10">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 font-serif text-3xl font-bold tracking-tighter">
-            <div className="w-8 h-8 bg-black rounded-full text-white flex items-center justify-center font-serif text-xl">M</div>
-            Medium
+      <header className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-gray-100 sticky top-0 bg-white z-10">
+        <div className="flex items-center gap-2 sm:gap-4 flex-1">
+          <div className="flex items-center gap-2 font-serif text-2xl sm:text-3xl font-bold tracking-tighter">
+            <div className="w-8 h-8 flex-shrink-0 bg-black rounded-full text-white flex items-center justify-center font-serif text-xl">M</div>
+            <span className="hidden sm:inline">Medium</span>
           </div>
-          <div className="relative ml-4">
+          <div className="relative ml-2 sm:ml-4 flex-1 max-w-[240px] hidden md:block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input 
               type="text" 
               placeholder="Search" 
-              className="bg-gray-50 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-200 w-[240px]"
+              className="bg-gray-50 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-200 w-full"
             />
           </div>
+          {/* Mobile search icon */}
+          <div className="md:hidden ml-auto">
+            <Search className="text-gray-500 w-6 h-6" />
+          </div>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6 ml-4">
           <button className="hidden md:flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors">
             <Edit className="w-5 h-5" />
             Write
           </button>
-          <button className="bg-black hover:bg-gray-800 transition-colors text-white px-4 py-2 rounded-full text-sm font-medium">Get app</button>
-          <Bell className="w-6 h-6 text-gray-500 hover:text-gray-900 cursor-pointer transition-colors" />
-          <div className="w-8 h-8 bg-gray-200 rounded-full cursor-pointer hover:ring-2 hover:ring-gray-300 transition-all"></div>
+          <button className="hidden xs:block bg-black hover:bg-gray-800 transition-colors text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[13px] sm:text-sm font-medium">Get app</button>
+          <Bell className="hidden sm:block w-6 h-6 text-gray-500 hover:text-gray-900 cursor-pointer transition-colors" />
+          <div className="w-8 h-8 flex-shrink-0 bg-gray-200 rounded-full cursor-pointer hover:ring-2 hover:ring-gray-300 transition-all"></div>
         </div>
       </header>
 
@@ -54,13 +58,13 @@ function App() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 max-w-[728px] py-10 px-6 border-r border-gray-100">
-          <div className="flex gap-8 border-b border-gray-100 mb-10">
-            <button className="pb-4 text-[14px] text-gray-900 font-medium border-b border-gray-900 transition-colors">For you</button>
-            <button className="pb-4 text-[14px] text-gray-500 hover:text-gray-900 transition-colors">Featured</button>
+        <main className="flex-1 min-w-0 py-6 sm:py-10 px-4 sm:px-6 lg:px-14 xl:border-r border-gray-100">
+          <div className="flex gap-6 sm:gap-8 border-b border-gray-100 mb-6 sm:mb-10 overflow-x-auto whitespace-nowrap scrollbar-hide">
+            <button className="pb-4 text-[14px] text-gray-900 font-medium border-b border-gray-900 transition-colors flex-shrink-0">For you</button>
+            <button className="pb-4 text-[14px] text-gray-500 hover:text-gray-900 transition-colors flex-shrink-0">Featured</button>
           </div>
 
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-8 sm:gap-12">
             <ArticleCard 
               publication="Data Science Collective"
               author="Marina Wyss"
@@ -98,7 +102,7 @@ function App() {
         </main>
 
         {/* Right Sidebar */}
-        <aside className="w-[368px] hidden lg:block py-10 px-8">
+        <aside className="w-[320px] lg:w-[368px] hidden xl:block py-10 px-8 flex-shrink-0">
           <div className="mb-12">
             <h3 className="font-semibold text-gray-900 text-[15px] mb-6">Staff Picks</h3>
             <div className="flex flex-col gap-6">
@@ -156,33 +160,33 @@ function NavItem({ icon, label, active }) {
 
 function ArticleCard({ publication, author, date, title, description, image, stars, comments, pubColor }) {
   return (
-    <article className="flex gap-6 group cursor-pointer border-b border-gray-100 pb-10 last:border-b-0">
+    <article className="flex gap-4 sm:gap-6 group cursor-pointer border-b border-gray-100 pb-8 sm:pb-10 last:border-b-0">
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 text-[13px] text-gray-600 mb-2.5">
+        <div className="flex items-center gap-2 text-[12px] sm:text-[13px] text-gray-600 mb-2 sm:mb-2.5">
           {publication && (
             <>
-              <div className={`w-5 h-5 ${pubColor || 'bg-gray-200'} rounded-sm text-[10px] text-white flex items-center justify-center font-bold`}>
+              <div className={`w-4 h-4 sm:w-5 sm:h-5 ${pubColor || 'bg-gray-200'} rounded-sm text-[8px] sm:text-[10px] text-white flex items-center justify-center font-bold`}>
                 {publication.charAt(0)}
               </div>
-              <span className="font-medium hover:underline decoration-1 underline-offset-2">In {publication}</span>
-              <span className="text-gray-400">by</span>
+              <span className="font-medium hover:underline decoration-1 underline-offset-2 truncate">In {publication}</span>
+              <span className="text-gray-400 hidden sm:inline">by</span>
             </>
           )}
-          {!publication && <div className="w-5 h-5 bg-gray-200 rounded-full"></div>}
-          <span className="font-medium hover:underline decoration-1 underline-offset-2">{author}</span>
-          <span className="text-gray-400">·</span>
-          <span className="text-gray-500 hover:underline decoration-1 underline-offset-2">{date}</span>
+          {!publication && <div className="w-4 h-4 sm:w-5 sm:h-5 bg-gray-200 rounded-full"></div>}
+          <span className="font-medium hover:underline decoration-1 underline-offset-2 truncate hidden xs:inline">{author}</span>
+          <span className="text-gray-400 hidden xs:inline">·</span>
+          <span className="text-gray-500 hover:underline decoration-1 underline-offset-2 flex-shrink-0">{date}</span>
         </div>
         
-        <h2 className="text-[22px] font-bold text-gray-900 leading-tight mb-2 group-hover:text-gray-700 transition-colors line-clamp-2">
+        <h2 className="text-[18px] sm:text-[22px] font-bold text-gray-900 leading-tight mb-2 group-hover:text-gray-700 transition-colors line-clamp-2 sm:line-clamp-3">
           {title}
         </h2>
-        <p className="text-[15px] text-gray-500 leading-snug mb-6 hidden sm:block line-clamp-2 font-serif">
+        <p className="text-[14px] sm:text-[15px] text-gray-500 leading-snug mb-4 sm:mb-6 hidden sm:block line-clamp-2 font-serif">
           {description}
         </p>
         
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-5 text-[13px] text-gray-500">
+          <div className="flex items-center gap-4 sm:gap-5 text-[12px] sm:text-[13px] text-gray-500">
             <div className="flex items-center gap-1.5 hover:text-gray-900 transition-colors">
               <Sparkles className="w-4 h-4 text-yellow-500" fill="currentColor" />
               <span>{stars}</span>
@@ -192,14 +196,14 @@ function ArticleCard({ publication, author, date, title, description, image, sta
               <span>{comments}</span>
             </div>
           </div>
-          <div className="flex items-center gap-4 text-gray-400">
-            <BookmarkPlus className="w-[22px] h-[22px] hover:text-gray-900 transition-colors" />
-            <MoreHorizontal className="w-[22px] h-[22px] hover:text-gray-900 transition-colors" />
+          <div className="flex items-center gap-3 sm:gap-4 text-gray-400">
+            <BookmarkPlus className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] hover:text-gray-900 transition-colors" />
+            <MoreHorizontal className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] hover:text-gray-900 transition-colors" />
           </div>
         </div>
       </div>
       
-      <div className="w-[112px] h-[112px] sm:w-[160px] sm:h-[107px] flex-shrink-0 bg-gray-100 mt-2 rounded overflow-hidden">
+      <div className="w-[80px] h-[80px] xs:w-[112px] xs:h-[112px] sm:w-[160px] sm:h-[107px] flex-shrink-0 bg-gray-100 mt-2 sm:mt-2 rounded overflow-hidden">
         <img src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
       </div>
     </article>
